@@ -1,3 +1,6 @@
+## How Does It Work?
+
+
 ## What is It For?
 
 Shell scripts are everywhere. If you need something done _right now_, you fire
