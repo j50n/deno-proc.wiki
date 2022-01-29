@@ -18,3 +18,29 @@ handling.
 The most compelling feature to me is the sandbox. Even if I don't make my code
 100% hack-proof, the sandbox lets me define bounds around what my program can or
 can't do. For the times when I can't test your code, this is very comforting.
+
+
+# Examples
+
+## Run an Inline Bash Script
+
+Starting with something simple yet useful, this is an example of running a
+`bash` script using `runner`.
+
+```ts
+const pg = group();
+try {
+  console.log(
+    await runner(emptyInput(), stringOutput())(pg).run({
+      cmd: [
+        "/bin/bash",
+        "--login",
+        "-c",
+        "echo 'Hello, Deno.'",
+      ],
+    }),
+  );
+} finally {
+  pg.close();
+}
+```
